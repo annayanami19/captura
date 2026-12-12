@@ -3,6 +3,38 @@
 Semua perubahan penting pada aplikasi didokumentasikan di file ini.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/).
 
+## [Unreleased]
+
+## [0.15.0] — 2026-12-13
+
+### ✨ Added
+- **👁 Pratinjau potongan di editor screenshot** — tombol **👁 Pratinjau** muncul di toolbar saat alat ✂️ Potong Area aktif (atau saat ada potongan bebas): kanvas langsung menyusut menampilkan **hanya area hasil potong** — persis seperti hasil akhir, anotasi di luar area ikut tak terlihat, zoom tetap bisa dipakai untuk inspeksi. Matikan tombolnya (atau ganti alat) untuk kembali ke tampilan edit — gambar utuh dengan kotak merah area tetap di posisinya; selama pratinjau aktif editing terkunci agar tak ada anotasi tak sengaja. Potongan bebas ikut dipratinjau sesuai bentuk poligonnya.
+- **💡 Tooltip semua ikon toolbar editor** — setiap ikon alat (↖ ✂️ ▓ ✏️ 🅣 ◇, undo ↩, bersihkan 🧹, zoom 🔍±, jenis bentuk 🙂▭◯╱↗) kini punya keterangan fungsi saat di-hover, termasuk tombol 👁 Pratinjau yang keterangan-nya menyesuaikan kondisi (belum ada area potong → petunjuk menggambar area dulu).
+
+### ✨ Changed
+- **🐞 Debug Log** — tab baru **⚙️ Background** menampung log service worker ekstensi yang sebelumnya tidak tampil di tab mana pun.
+- **⚙️ Halaman Pengaturan ditata ulang** — grid tiga kolom yang mencampur topik diganti **navigasi kategori** di sisi kiri halaman (di layar sempit: strip horizontal yang bisa digeser): *🎥 Rekam Video* (Sumber · Video · Audio), *📸 Screenshot* (Editor · Panel Cepat), *📁 Penyimpanan* (Lokasi Simpan · Kelompok Simpan), *🔄 Update*, *💾 Cadangan* (backup pengaturan), *📜 Log*, dan *📖 Panduan*. Kategori yang sedang dibuka tercatat di alamat halaman (`options.html#rekam`, dst.) sehingga bertahan saat reload dan bisa ditautkan langsung. Tiap baris setting kini seragam — label + keterangan di kiri, kontrol di kanan, antar baris dalam satu kartu dipisah garis tipis. Warna dan tema tidak berubah.
+
+### 🐛 Fixed
+- **⚙️ Slider ukuran panel cepat** kini menyimpan **sekali** saat geser selesai (lepas mouse / tombol panah) — sebelumnya setiap langkah geser menyimpan dan memunculkan toast. Warna slider diubah dari ungu ke merah mengikuti aksen aplikasi.
+- **⚙️ Halaman Pengaturan tidak lagi berkedip** menampilkan nilai default sesaat sebelum data tersimpan muncul saat halaman dibuka — berlaku juga untuk saklar di kartu 🐞 Debug Log.
+
+## [0.14.0] — 2026-10-14
+
+### ✨ Added
+- **📁 Kelompok Simpan** — hasil screenshot & video bisa masuk **subfolder per konteks kerja** (mis. `tiket-123/` untuk tiket yang sedang dikerjakan), jadi file bukti testing tidak tercampur antar pekerjaan:
+  - **Pilih/ganti kelompok** dari **popup** (dropdown 📁 Kelompok simpan + opsi "＋ Kelompok baru…"), dari **panel cepat** (item 📁 di atas menu — klik untuk membuka daftar grup + input grup baru), atau **Pengaturan → Lokasi Penyimpanan → 🗂️ Kelompok Simpan** (kelola daftar; ✕ menghapus grup dari daftar, foldernya aman).
+  - **Kelompok di-stamp saat capture, bukan saat simpan** — skenario multi-tiket aman: screenshot tiket-123 yang masih terbuka di editornya tetap tersimpan ke folder tiket-123 walau kelompok aktif sudah berganti ke tiket-456.
+  - **Editor screenshot** menampilkan kelompok asal di header sebagai dropdown **semua kelompok** (＋ opsi kelompok baru yang ikut tercatat global) — bisa dikoreksi sebelum menyimpan (hanya berlaku untuk jendela itu); **retake** tetap membawa kelompok jendelanya; **paste** & **layar/jendela** mengikuti kelompok aktif.
+  - **Video ikut kelompok** (recorder biasa) — kelompok dibekukan **saat mulai merekam** dan ditampilkan di panel hasil.
+  - Mode **💬 Dialog Save As**: dialog terbuka ke subfolder kelompok di bawah folder Downloads (Chrome membuat subfoldernya otomatis). Mode **📂 Folder Pilihan**: subfolder dibuat otomatis di dalam folder pilihanmu.
+  - Nama kelompok **otomatis disanitasi** (karakter ilegal → `-`, nama cadangan Windows ditolak, maks 64 karakter); **10 kelompok terakhir diingat** untuk pilihan cepat, dan ikut dalam backup pengaturan.
+- **🖊️ Saklar "Rekam semua log" di kartu 🐞 Debug Log** — satu saklar di Pengaturan mengaktifkan perekaman log verbose **semua fitur sekaligus** (rekam video, screenshot, background); saklar verbose per fitur tetap tersedia. **Error & peringatan tetap selalu terekam dan tampil di kartu ini apa pun saklarnya** (maks. 500 entri per fitur), dan saklar ini ikut backup pengaturan.
+- **📂 Tombol buka lokasi hasil di editor screenshot** — setelah **💾 Simpan PNG** muncul tombol satu-klik biar file-nya gampang ditemukan: mode **Dialog Save As** → tombol **📂 Buka Foldernya** membuka file manager dengan file yang barusan disimpan **langsung disorot**; mode **Folder Pilihan** → tombol **📂 Buka Folder** membuka dialog file Chrome **persis di folder tempat file disimpan** (isi folder & alamatnya langsung terlihat — Esc untuk menutup; Chrome tidak mengizinkan extension membuka file manager OS langsung untuk file non-download) dan tombol **🖼️ Lihat Gambar** membuka gambar hasil di tab baru.
+
+- **📊 Panel progress Full Page + hitung mundur 3-2-1 + kontrol Jeda/Stop** — saat mode 📄 Full Page dijalankan, muncul panel khusus (overlay di halaman target + kartu di popup) dengan bar yang maju per segmen screenshot: **hitung mundur 3-2-1** dulu sebelum capture dimulai, tiap layar yang diambil menggerakkan bar ("Segmen N / ±M"), lalu bar penuh saat selesai. **⏸ Jeda** membekukan proses di antara segmen (▶ Lanjut untuk meneruskan), **⏹ Stop** mengambil hasil gabungan semua segmen yang sudah terlanjur diambil (gambar parsial langsung dibuka di editor); Stop saat hitung mundur membatalkan total tanpa membuka editor. Popup boleh ditutup kapan saja — proses tetap jalan dan panel overlay di halaman tetap bisa mengendalikan.
+
+
 
 
 ## [0.12.0] — 2026-09-14
@@ -37,7 +69,6 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/).
 
 ### 🐛 Fixed
 - **Blur kini bisa digambar di dalam kotak area** — sebelumnya tarikan blur di dalam ✂️ area justru memindahkan area, jadi area harus dikecilkan dulu. (Editor screenshot sudah benar sejak awal; kini editor rekam mengikuti.)
-
 
 
 ## [0.6.0] — 2026-09-13

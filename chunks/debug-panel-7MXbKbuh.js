@@ -1,0 +1,1 @@
+var e=`screenrec:debugPanelSurface`;async function t(t){try{await chrome.storage.session.set({[e]:t})}catch{}}async function n(){try{let t=await chrome.windows.getCurrent(),n=(await chrome.storage.session.get(e))[e];return!n||t?.id==null||n.windowId!==t.id?null:n}catch{return null}}export{t as n,n as t};

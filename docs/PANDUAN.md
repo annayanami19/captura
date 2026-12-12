@@ -15,7 +15,6 @@ Panduan penggunaan extension **Captura** — screen recorder berbasis Chromium (
 5. [Blur Titik Tertentu (▓)](#5-blur-titik-tertentu-)
 6. [Audio (🎤/🔊)](#6-audio-)
 7. [Screenshot (📸)](#7-screenshot-)
-
 8. [Watermark (🏷️)](#8-watermark-️)
 9. [Menyimpan Hasil](#9-menyimpan-hasil)
 10. [Halaman Pengaturan](#10-halaman-pengaturan)
@@ -105,14 +104,13 @@ Untuk menyembunyikan email, token, nomor telepon, atau data sensitif lainnya.
 
 ## 6. Audio (🎤/🔊)
 
-Di **⚙️ Pengaturan → Audio**:
+Di **⚙️ Pengaturan → 🎥 Rekam Video → 🔊 Audio**:
 
 - **🎤 Microphone** — merekam suara kamu (cocok untuk narasi demo).
 - **🔊 Audio sistem/tab** — merekam suara dari aplikasi/tab yang direkam (mis. suara notifikasi, video).
 - Keduanya ON → suara **dicampur otomatis** jadi satu track.
 
 Saat memulai, pastikan checkbox **Share audio** tercentang di picker Chrome (untuk audio sistem; di Windows). Kalau mic tidak terdeteksi, cek izin mikrofon browser & aplikasi.
-
 
 
 ## 7. Screenshot (📸)
@@ -146,7 +144,6 @@ Klik **💾 Simpan PNG** saat sudah pas, **📋 Copy** untuk menyalin hasil terk
 **🛟 Draf otomatis** — setiap perubahan otomatis tersimpan sementara. Kalau jendela tertutup tanpa sengaja, buka 📸 Screenshot berikutnya dan klik **Pulihkan** pada banner yang muncul — frame beserta semua anotasinya kembali.
 
 **Scrollbar otomatis dibuang** — hasil screenshot tab tidak menyertakan scrollbar browser (kanan & bawah ter-crop otomatis).
-
 
 
 ## 8. Watermark (🏷️)
@@ -203,29 +200,42 @@ Setelah **⏹ Selesai & Simpan**, layar hasil menampilkan:
 
 **Proteksi kehilangan:** selama ada sesi berjalan atau hasil yang belum disimpan, klik **X** (menutup jendela) akan memunculkan dialog konfirmasi bawaan browser terlebih dahulu.
 
+### 📁 Kelompok Simpan — subfolder per konteks kerja
+
+Hasil screenshot & video bisa dimasukkan ke **subfolder** sesuai konteks yang sedang dikerjakan — misal `tiket-123/` untuk tiket A dan `tiket-456/` untuk tiket B — sehingga file bukti testing tidak tercampur antar pekerjaan.
+
+- **Mengatur kelompok aktif:**
+  - **Popup** → bagian **📁 Kelompok simpan**: pilih dari daftar, atau **＋ Kelompok baru…** lalu ketik namanya (Enter/OK).
+  - **Panel cepat** (tombol 📸 melayang di halaman) → item **📁** paling atas → klik untuk membuka daftar grup, atau ketik grup baru + Enter.
+  - **Pengaturan → 📁 Penyimpanan → 🗂️ Kelompok Simpan** → memilih kelompok aktif & membereskan daftar (✕ menghapus grup dari daftar saja — folder beserta isinya tidak terhapus).
+- **Cara kerjanya:** kelompok dicatat **saat capture/rekam dimulai**, bukan saat menyimpan. Screenshot tiket-123 yang masih terbuka di editornya tetap tersimpan ke `tiket-123/` walau kelompok aktif sudah berganti — jadi beberapa tiket bisa dikerjakan bersamaan tanpa tercampur. Editor screenshot menampilkan kelompok asal di kanan atas (bisa dikoreksi sebelum menyimpan; retake tetap membawa kelompok jendelanya), dan video mengikuti kelompok yang aktif saat **mulai merekam** (ditampilkan di panel hasil).
+- **Hasilnya di disk:** mode *Dialog Save As* → dialog terbuka ke `Downloads/<kelompok>/…` (subfolder dibuat Chrome otomatis); mode *Folder Pilihan* → `<folder pilihan>/<kelompok>/…` (subfolder dibuat otomatis).
+- **Tanpa kelompok** (pilihan kosong) = perilaku lama: file langsung di lokasi simpan.
+- Nama kelompok dibersihkan otomatis dari karakter yang tidak sah untuk nama folder (jadi `tiket/1:a?` tersimpan sebagai `tiket-1-a-`); **10 kelompok terakhir** diingat sebagai pilihan cepat dan ikut dalam backup pengaturan.
+
 ## 10. Halaman Pengaturan
 
 Buka lewat **⚙️** di popup, **⚙️ Kelola / Pengaturan** di jendela recorder, atau `chrome://extensions` → Captura → Details → Extension options.
 
-| Bagian | Isi |
+Pengaturan dikelompokkan ke dalam **kategori** yang dipilih dari navigasi di sisi kiri halaman — di layar sempit navigasinya menjadi strip horizontal yang bisa digeser. Kategori yang sedang dibuka tercatat di alamat halaman (`options.html#rekam`, dst.) sehingga bertahan saat halaman di-reload.
+
+| Kategori | Isi |
 |---|---|
-| 📖 Panduan Cepat | Ringkasan langkah penggunaan — bisa di-collapse/expand (posisinya diingat browser) |
-| 🎥 Captura — Rekam Video | Sumber default, kunci jendela & tab, fps (15/24/30, default 15), kualitas (Rendah/Sedang/Tinggi, default Rendah) |
-| 📸 Screenshot | Opsi **tampilkan penuh layar saat screenshot berhasil** (jendela editor otomatis maximized, kembali kecil saat kembali ke menu) |
-| 🔊 Audio | Microphone, audio sistem/tab |
-| 🔄 Update Otomatis | Repo GitHub untuk cek update + cek manual |
+| 🎥 Rekam Video | **🎥 Sumber**: sumber default (🪟 Jendela / 🌐 Tab / 🖥️ Layar), kunci jendela & tab · **🎬 Video**: frame rate (15/24/30/60, default 30), format video (MP4/WebM), kualitas (Rendah/Sedang/Tinggi, default Rendah), sembunyikan kursor di video · **🔊 Audio**: microphone, audio sistem/tab |
+| 📸 Screenshot | **✂️ Editor**: sesi screenshot (**Timpa sesi aktif** / **Sesi baru**; bila menimpa: **Langsung timpa** / **Tanya dulu**) dan opsi **tampilkan penuh layar saat screenshot berhasil** (jendela editor otomatis maximized, kembali kecil saat kembali ke menu) · **⚡ Panel Cepat**: panel cepat di halaman web + ukuran panel (50%–300%) |
+| 📁 Penyimpanan | **📂 Lokasi Simpan**: mode simpan **💬 Dialog Save As** / **📂 Folder Pilihan** (pilih sekali, tulis langsung tanpa dialog; disertai pemilihan folder tujuan) · **🗂️ Kelompok Simpan**: kelompok aktif = subfolder tujuan hasil (mis. `tiket-123`), daftar grup bisa dibereskan di sini |
+| 🔄 Update | **🔄 Update Otomatis**: pemeriksaan otomatis, repo GitHub untuk cek update, cek manual + versi terpasang |
+| 💾 Cadangan | **💾 Backup Pengaturan**: export & import pengaturan (file `.json`) |
+| 📜 Log | **🐞 Debug Log** — log aktivitas & error, **tab terpisah** per fitur (🎥 Rekam Video, 📸 Screenshot, ⚙️ Background, + 🗂️ Sesi), saklar verbose per tab + saklar induk "Rekam semua log" (**default nonaktif**), tersimpan lokal (maks. 500 entri per fitur) |
+| 📖 Panduan | **📖 Panduan Cepat** — ringkasan langkah penggunaan, bisa di-collapse/expand (posisinya diingat browser) |
 
-| 🐞 Debug Log | Log aktivitas & error, **tab terpisah** per fitur, checkbox rekam on/off (**default nonaktif**), tersimpan lokal (maks. 200 entri per fitur) |
-
-Halaman pengaturan terdiri dari **tiga kolom**: kiri **rekam video** (Captura), tengah **panduan cepat**, kanan **pengaturan screenshot** — kolom tengah & kanan sticky mengikuti scroll.
-
-> Default awal (install baru): sumber **Jendela**, **15 fps**, kualitas **Rendah** — hemat resource; naikkan bila butuh hasil lebih halus.
+> Default awal (install baru): sumber **Jendela**, **30 fps**, format **MP4**, kualitas **Rendah** — hemat resource; naikkan bila butuh hasil lebih halus.
 
 Semua perubahan **tersimpan otomatis** di penyimpanan lokal browser (`chrome.storage.local`) — persisten walau browser/komputer dimatikan, dan tersinkron langsung antar halaman tanpa reload.
 
 ## 11. Update Aplikasi
 
-1. Isi repo GitHub di **⚙️ Pengaturan → Update Otomatis** (format `username/nama-repo`).
+1. Isi repo GitHub di **⚙️ Pengaturan → 🔄 Update** (format `username/nama-repo`).
 2. Extension mengecek file `VERSION` di repo **tiap 12 jam + saat browser dibuka** (atau klik *Cek Update Sekarang*).
 3. Bila ada versi lebih baru: badge **NEW** oranye di toolbar + banner di jendela recorder/popup.
 4. Klik **⬇ Lihat Update** → unduh dari halaman Releases → ekstrak menggantikan folder lama → reload extension.
@@ -236,7 +246,6 @@ Semua perubahan **tersimpan otomatis** di penyimpanan lokal browser (`chrome.sto
 | Item | Arti |
 |---|---|
 | `Alt+Shift+R` | Buka/fokus jendela recorder |
-
 | Badge 🔴 **REC** | Sedang merekam |
 | Badge 🟠 **NEW** | Update tersedia |
 | Chips di panel awal | Ringkasan pengaturan aktif |
@@ -250,7 +259,6 @@ Semua perubahan **tersimpan otomatis** di penyimpanan lokal browser (`chrome.sto
 | Jendela recorder ikut terekam | Gunakan mode **✂️ Area**, atau pindahkan jendela recorder keluar area yang direkam. |
 | Titik blur bergeser | Blur mengikuti frame — jangan resize/move window sumber di tengah rekaman. |
 | Hasil video hitam/kosong | Sumber berhenti di tengah sesi (mis. tab ditutup). Mulai sesi baru. |
-
 | Update tidak terdeteksi | Pastikan format repo `username/nama-repo` benar & file `VERSION` ada di branch default repo. |
 | Pengaturan hilang | Pastikan tidak menghapus data situs extension (chrome://extensions → Remove menghapus semuanya). |
 
